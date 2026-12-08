@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baby Central Furniture Collections</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;bottom:150px;background:#111}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease-in-out}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+#band{position:fixed;left:0;right:0;bottom:0;height:150px;background:#fff;border-top:6px solid #d63384;display:flex;align-items:center;padding:0 40px;gap:36px}
+#band img.logo{height:104px;flex:none}
+#cap{min-width:0}
+#cap .brand{color:#d63384;font-size:58px;font-weight:bold;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cap .coll{color:#333;font-size:42px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cap .brand .sep{color:#4a9fe0}
+#tag{margin-left:auto;text-align:right;color:#666;font-size:24px;line-height:1.3;flex:none}
+#tag b{color:#4a9fe0}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="band">
+<img class="logo" src="logo.png" alt="Baby Central">
+<div id="cap"><div class="brand" id="capBrand"></div><div class="coll" id="capColl"></div></div>
+<div id="tag"><b>Baby Central</b><br>2436 McDonald Ave, Brooklyn</div>
+</div>
+<script>
+var slides=[{"file": "images/namesake-abigail-01.jpg", "brand": "Namesake", "collection": "Abigail"}, {"file": "images/davinci-jenny-lind-01.jpg", "brand": "DaVinci", "collection": "Jenny Lind"}, {"file": "images/sorelle-01.jpg", "brand": "Sorelle", "collection": ""}, {"file": "images/romina-new-york-01.jpg", "brand": "Romina", "collection": "New York"}, {"file": "images/tulip-metro-01.jpg", "brand": "Tulip", "collection": "Metro"}, {"file": "images/oeuf-sparrow-01.jpg", "brand": "Oeuf", "collection": "Sparrow"}, {"file": "images/natart-rustico-01.jpg", "brand": "Natart", "collection": "Rustico"}, {"file": "images/dadada-soho-01.jpg", "brand": "Dadada", "collection": "Soho"}, {"file": "images/million-dollar-baby-01.jpg", "brand": "Million Dollar Baby", "collection": ""}, {"file": "images/namesake-eloise-01.jpg", "brand": "Namesake", "collection": "Eloise"}, {"file": "images/davinci-charlie-01.jpg", "brand": "DaVinci", "collection": "Charlie"}, {"file": "images/sorelle-berkley-01.jpg", "brand": "Sorelle", "collection": "Berkley"}, {"file": "images/romina-imperio-01.jpg", "brand": "Romina", "collection": "Imperio"}, {"file": "images/tulip-urban-01.jpg", "brand": "Tulip", "collection": "Urban"}, {"file": "images/oeuf-01.jpg", "brand": "Oeuf", "collection": ""}, {"file": "images/namesake-liberty-01.jpg", "brand": "Namesake", "collection": "Liberty"}, {"file": "images/davinci-charlie-02.jpg", "brand": "DaVinci", "collection": "Charlie"}, {"file": "images/sorelle-princeton-elite-01.jpg", "brand": "Sorelle", "collection": "Princeton Elite"}, {"file": "images/namesake-marin-01.jpg", "brand": "Namesake", "collection": "Marin"}];
+var stage=document.getElementById('stage');
+slides.forEach(function(s,i){
+  var d=document.createElement('div');d.className='slide'+(i===0?' on':'');
+  var im=document.createElement('img');im.src=s.file;im.alt=s.brand+' '+s.collection;
+  d.appendChild(im);stage.appendChild(d);
+});
+var idx=0;
+function showCap(){
+  var s=slides[idx];
+  document.getElementById('capBrand').textContent=s.brand;
+  document.getElementById('capColl').textContent=s.collection||'';
+}
+showCap();
+setInterval(function(){
+  var els=stage.children;
+  els[idx].classList.remove('on');
+  idx=(idx+1)%slides.length;
+  els[idx].classList.add('on');
+  showCap();
+},10000);
+setTimeout(function(){location.replace(location.pathname+'?v='+Date.now());},10800000);
+</script>
+</body>
+</html>
